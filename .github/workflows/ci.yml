@@ -1,0 +1,20 @@
+name: ci
+on: [pull_request]
+jobs:
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "all good"
+  broken:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "about to fail"
+      - run: exit 1
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 600
+  big-log:
+    runs-on: ubuntu-latest
+    steps:
+      - run: yes "a long line of log output" | head -c 60000000
